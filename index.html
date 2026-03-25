@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorangel · Descomplica Digital</title>
+<meta name="description" content="Tech Lead & Frontend Dev. 15 instrucciones de IA gratis + recursos para profesionales tech.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --bg2: #0f1628;
+    --bg3: #141d35;
+    --cyan: #00d4ff;
+    --magenta: #c678ff;
+    --orange: #ff6b35;
+    --green: #00ffaa;
+    --text: #e8eaf6;
+    --muted: #7986cb;
+    --border: rgba(0,212,255,0.12);
+    --border-hover: rgba(0,212,255,0.35);
+    --glow-cyan: 0 0 20px rgba(0,212,255,0.25);
+    --glow-mg: 0 0 20px rgba(198,120,255,0.25);
+    --glow-or: 0 0 20px rgba(255,107,53,0.3);
+    --radius: 14px;
+    --font-mono: 'Space Mono', monospace;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Animated background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* Ambient glow blobs */
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 0;
+    pointer-events: none;
+    animation: float 8s ease-in-out infinite;
+  }
+  .blob-1 { width: 360px; height: 360px; background: rgba(0,212,255,0.07); top: -100px; left: -80px; }
+  .blob-2 { width: 300px; height: 300px; background: rgba(198,120,255,0.07); bottom: 100px; right: -80px; animation-delay: -3s; }
+  .blob-3 { width: 200px; height: 200px; background: rgba(255,107,53,0.05); top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: -5s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+
+  .container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 48px 20px 64px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header profile */
+  .profile {
+    text-align: center;
+    margin-bottom: 36px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .avatar-wrap {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 16px;
+  }
+
+  .avatar-ring {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cyan), var(--magenta));
+    padding: 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    animation: spinRing 8s linear infinite;
+  }
+
+  @keyframes spinRing {
+    from { filter: hue-rotate(0deg); }
+    to { filter: hue-rotate(360deg); }
+  }
+
+  .avatar-inner {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: var(--bg2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 26px;
+    color: var(--cyan);
+    letter-spacing: -1px;
+  }
+
+  .status-dot {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--green);
+    border: 2px solid var(--bg);
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(0,255,170,0.4); }
+    50% { box-shadow: 0 0 0 6px rgba(0,255,170,0); }
+  }
+
+  .profile h1 {
+    font-family: var(--font-mono);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.02em;
+  }
+
+  .profile h1 span { color: var(--cyan); }
+
+  .profile p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 6px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin-top: 12px;
+  }
+
+  .tag {
+    font-size: 0.72rem;
+    font-family: var(--font-mono);
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    background: rgba(0,212,255,0.04);
+    letter-spacing: 0.03em;
+  }
+
+  /* Section label */
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin: 28px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Link cards */
+  .link-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: var(--text);
+    margin-bottom: 10px;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .link-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,212,255,0.04), transparent);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .link-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--glow-cyan);
+  }
+
+  .link-card:hover::before { opacity: 1; }
+
+  .link-card.accent-mg:hover {
+    border-color: rgba(198,120,255,0.4);
+    box-shadow: var(--glow-mg);
+  }
+  .link-card.accent-or {
+    background: linear-gradient(135deg, rgba(255,107,53,0.08), var(--bg2));
+    border-color: rgba(255,107,53,0.25);
+  }
+  .link-card.accent-or:hover {
+    border-color: rgba(255,107,53,0.5);
+    box-shadow: var(--glow-or);
+    transform: translateY(-2px) scale(1.01);
+  }
+
+  .card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    background: rgba(0,212,255,0.08);
+    border: 1px solid var(--border);
+  }
+
+  .card-icon.mg { background: rgba(198,120,255,0.08); border-color: rgba(198,120,255,0.15); }
+  .card-icon.or { background: rgba(255,107,53,0.1); border-color: rgba(255,107,53,0.2); }
+  .card-icon.gr { background: rgba(0,255,170,0.07); border-color: rgba(0,255,170,0.15); }
+
+  .card-text { flex: 1; min-width: 0; }
+  .card-text strong {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 2px;
+  }
+  .card-text span {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .card-badge {
+    font-size: 0.65rem;
+    font-family: var(--font-mono);
+    padding: 3px 8px;
+    border-radius: 20px;
+    background: rgba(255,107,53,0.15);
+    border: 1px solid rgba(255,107,53,0.3);
+    color: var(--orange);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .card-badge.cyan {
+    background: rgba(0,212,255,0.1);
+    border-color: rgba(0,212,255,0.25);
+    color: var(--cyan);
+  }
+  .card-badge.mg {
+    background: rgba(198,120,255,0.1);
+    border-color: rgba(198,120,255,0.25);
+    color: var(--magenta);
+  }
+
+  /* Prompts section */
+  .prompts-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    padding: 14px 18px;
+    background: linear-gradient(135deg, rgba(0,255,170,0.05), var(--bg2));
+    border: 1px solid rgba(0,255,170,0.2);
+    border-radius: var(--radius);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+    transition: all 0.25s;
+  }
+
+  .prompts-toggle:hover {
+    border-color: rgba(0,255,170,0.4);
+    box-shadow: 0 0 20px rgba(0,255,170,0.15);
+  }
+
+  .toggle-arrow {
+    margin-left: auto;
+    font-size: 18px;
+    transition: transform 0.3s ease;
+    color: var(--green);
+  }
+
+  .prompts-toggle.open .toggle-arrow { transform: rotate(180deg); }
+
+  .prompts-panel {
+    display: none;
+    background: var(--bg3);
+    border: 1px solid rgba(0,255,170,0.12);
+    border-radius: var(--radius);
+    margin-top: -4px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+
+  .prompts-panel.open { display: block; animation: slideDown 0.3s ease; }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .prompt-item {
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(0,212,255,0.06);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    cursor: pointer;
+    transition: background 0.2s;
+    position: relative;
+  }
+
+  .prompt-item:last-child { border-bottom: none; }
+  .prompt-item:hover { background: rgba(0,212,255,0.04); }
+
+  .prompt-num {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--cyan);
+    width: 22px;
+    flex-shrink: 0;
+    padding-top: 2px;
+    opacity: 0.7;
+  }
+
+  .prompt-content { flex: 1; }
+
+  .prompt-cat {
+    font-size: 0.65rem;
+    font-family: var(--font-mono);
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 3px;
+  }
+
+  .prompt-title {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 3px;
+    line-height: 1.35;
+  }
+
+  .prompt-text {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    line-height: 1.5;
+    background: rgba(0,0,0,0.25);
+    padding: 8px 10px;
+    border-radius: 8px;
+    border-left: 2px solid var(--cyan);
+    margin-top: 6px;
+    display: none;
+  }
+
+  .prompt-item.expanded .prompt-text { display: block; }
+
+  .prompt-copy {
+    font-size: 0.68rem;
+    font-family: var(--font-mono);
+    background: rgba(0,212,255,0.08);
+    border: 1px solid var(--border);
+    color: var(--cyan);
+    padding: 3px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    margin-top: 2px;
+  }
+  .prompt-copy:hover { background: rgba(0,212,255,0.18); }
+  .prompt-copy.copied { color: var(--green); border-color: rgba(0,255,170,0.3); }
+
+  /* Stats bar */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 8px 0 4px;
+    animation: fadeUp 0.6s ease 0.4s both;
+  }
+
+  .stat {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 8px;
+    text-align: center;
+  }
+
+  .stat-n {
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--cyan);
+    display: block;
+  }
+
+  .stat-l {
+    font-size: 0.68rem;
+    color: var(--muted);
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 36px;
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    opacity: 0.5;
+    animation: fadeUp 0.6s ease 0.6s both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Staggered animation delays for cards */
+  .link-card:nth-child(1) { animation-delay: 0.1s; }
+  .link-card:nth-child(2) { animation-delay: 0.2s; }
+  .link-card:nth-child(3) { animation-delay: 0.3s; }
+  .link-card:nth-child(4) { animation-delay: 0.4s; }
+  .link-card:nth-child(5) { animation-delay: 0.5s; }
+</style>
+</head>
+<body>
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<div class="container">
+
+  <!-- Profile header -->
+  <div class="profile">
+    <div class="avatar-wrap">
+      <div class="avatar-ring">
+        <div class="avatar-inner">S.</div>
+      </div>
+      <div class="status-dot"></div>
+    </div>
+    <h1>Sorangel <span>Contreras</span></h1>
+    <p>Tech Lead · Frontend Dev · Prompt Engineer</p>
+    <div class="tags">
+      <span class="tag">React/TS</span>
+      <span class="tag">IA Generativa</span>
+      <span class="tag">Project Manager</span>
+      <span class="tag">6+ años</span>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-n">6+</span>
+      <span class="stat-l">años liderando</span>
+    </div>
+    <div class="stat">
+      <span class="stat-n">44</span>
+      <span class="stat-l">prompts probados</span>
+    </div>
+    <div class="stat">
+      <span class="stat-n">$0</span>
+      <span class="stat-l">para empezar</span>
+    </div>
+  </div>
+
+  <!-- Free prompts -->
+  <div class="section-label">⚡ recurso gratuito</div>
+
+  <button class="prompts-toggle" onclick="togglePrompts(this)">
+    <div class="card-icon gr">🧠</div>
+    <div class="card-text">
+      <strong>15 Instrucciones de IA — Gratis</strong>
+      <span>Copia, pega y ahorra horas desde hoy</span>
+    </div>
+    <span class="toggle-arrow">▾</span>
+  </button>
+
+  <div class="prompts-panel" id="prompts-panel">
+
+    <!-- CATEGORIA: FRONTEND -->
+    <div class="prompt-item" onclick="expandPrompt(this)">
+      <span class="prompt-num">01</span>
+      <div class="prompt-content">
+        <div class="prompt-cat">Frontend · React</div>
+        <div class="prompt-title">Genera un Custom Hook en TypeScript</div>
+        <div class="prompt-text">Actúa como Senior React Developer. Crea un Custom Hook en TypeScript llamado useAsyncData que maneje loading, error y data states. Incluye cancelación de requests con AbortController y tipado genérico estricto.</div>
+      </div>
+      <button class="prompt-copy" onclick="copyPrompt(event, this)">copiar</button>
+    </div>
+
+    <div class="prompt-item" onclick="expandPrompt(this)">
+      <span class="prompt-num">02</span>
+      <div class="prompt-content">
+        <div class="prompt-cat">Frontend · Refactoring</div>
+        <div class="prompt-title">Refactoriza componente con Context API</div>
+        <div class="prompt-text">Actúa como un Tech Lead experto en Clean Code. Refactoriza el siguiente componente React reemplazando Redux por Context API. Elimina re-renders innecesarios usando React.memo y useCallback. Prioriza legibilidad y escalabilidad.</div>
+      </div>
+      <button class="prompt-copy" onclick="copyPrompt(event, this)">copiar</button>
+    </div>
+
+    <div class="prompt-item" onclick="expandPrompt(this)">
+      <span class="prompt-num">03</span>
+      <div class="prompt-content">
+        <div class="prompt-cat">Frontend · Testing</div>
+        <div class="prompt-title">Tests unitarios automáticos para React</div>
+        <div class="prompt-text">Eres un QA Engineer senior. Genera tests unitarios con Jest y React Testing Library para el siguiente componente. Cubre: renderizado correcto, interacciones de usuario, estados de error y casos límite. Usa mocks para las dependencias externas.</div>
+      </div>
+      <button class="prompt-copy" onclick="copyPrompt(event, this)">copiar</button>
+    </div>
+
+    <div class="prompt-item" onclick="expandPrompt(this)">
+      <span class="prompt-num">04</span>
+      <div class="prompt-content">
+        <div class="prompt-cat">Frontend · UI</div>
+        <div class="prompt-title">Convierte diseño a componente React</div>
+        <div class="prompt-text">Actúa como Frontend Developer experto en Figma-to-code. Convierte esta descripción de diseño en un componente React funcional con TypeScript. Usa Tailwind CSS, principios de diseño responsivo con Grid/Flexbox y accesibilidad WCAG 2.1 nivel AA.</div>
+      </div>
+      <button class="prompt-copy" onclick="copyPrompt(event, this)">copiar</button>
+    </div>
+
+    <div class="prompt-item" onclick="expandPrompt(this)">
+      <span class="prompt-num">05</span>
+      <div class="prompt-content">
+        <div class="prompt-cat">Frontend · Performance</div>
+        <div class="prompt-title">Auditoría de rendimiento de componente</div>
+        <div class="prompt-text">Eres un experto en performance de aplicaciones React. Analiza el siguiente componente e identifica: renders innecesarios, imports no optimizados, oportunidades de lazy loading y mejoras con useMemo. Proporciona el código corregido con comentarios explicativos.</div>
+      </div>
+      <button class="prompt-copy" onclick="copyPrompt(event, this)">copiar</button>
+    </div>
+
+    <!-- CATEGORIA: PROJECT MANAGEMENT -->
+    <div class="prompt-item" onclick="expandPrompt(this)">
+      <span class="prompt-num">06</span>
+      <div class="prompt-content">
+        <div class="prompt-cat">Project Management · Agile</div>
+        <div class="prompt-title">Automatiza tu Sprint Retrospective</div>
+        <div class="prompt-text">Actúa como Scrum Master senior. Con base en estos bloqueos y comentarios del equipo, genera: 1) Resumen ejecutivo de la retrospectiva, 2) Top 3 acciones de mejora con responsable y fecha, 3) Métricas de velocidad del sprint. Formato: Notion-ready con emojis y bullets.</div>
+      </div>
+      <button class="prompt-copy" onclick="copyPrompt(event, this)">copiar</button>
+    </div>
+
+    <div class="prompt-item" onclick="expandPrompt(this)">
+      <span class="prompt-num">07</span>
+      <div class="prompt-content">
+        <div class="prompt-cat">Project Management · Jira</div>
+        <div class="prompt-title">Convierte requisitos en tickets de Jira</div>
+        <div class="prompt-text">Eres un Product Manager técnico. Convierte el siguiente documento de requisitos en tickets de Jira bien estructurados. Para cada ticket incluye: título (formato: [TIPO]-[número] Descripción), criterios de aceptación en formato Gherkin, story points estimados y dependencias.</div>
+      </div>
+      <button class="prompt-copy" onclick="copyPrompt(event, this)">copiar</button>
+    </div>
+
+    <div class="prompt-item" onclick="expandPrompt(this)">
+      <span class="prompt-num">08</span>
+      <div class="prompt-content">
+        <div class="prompt-cat">Project Management · Reportes</div>
+        <div class="prompt-title">Genera reporte de estado de proyecto</div>
+        <div class="prompt-text">Actúa como Project Manager con metodología PMI. Genera un reporte de estado semanal ejecutivo con: semáforo de riesgos (verde/amarillo/rojo), % de avance vs planificado, top 3 blockers y decisiones necesarias, próximos hitos críticos. Tono: directo, sin tecnicismos para stakeholders.</div>
+      </div>
+      <button class="prompt-copy" onclick="copyPrompt(event, this)">copiar</button>
+    </div>
+
+    <div class="prompt-item" onclick="expandPrompt(this)">
+      <span class="prompt-num">09</span>
+      <div class="prompt-content">
+        <div class="prompt-cat">Project Management · Estimación</div>
+        <div class="prompt-title">Estimación técnica de desarrollo</div>
+        <div class="prompt-text">Eres un Tech Lead con experiencia en estimación de proyectos. Desglosa la siguiente funcionalidad en tareas técnicas con estimación en horas de desarrollo (optimista/realista/pesimista). Incluye: deuda técnica identificada, dependencias, riesgos y sugerencia de sprint planning.</div>
+      </div>
+      <button class="prompt-copy" onclick="copyPrompt(event, this)">copiar</button>
+    </div>
+
+    <div class="prompt-item" onclick="expandPrompt(this)">
+      <span class="prompt-num">10</span>
+      <div class="prompt-content">
+        <div class="prompt-cat">Project Management · Email</div>
+        <div class="prompt-title">Comunicación de cambio de alcance</div>
+        <div class="prompt-text">Actúa como PM senior especialista en comunicación ejecutiva. Redacta un email profesional para comunicar un cambio de alcance al cliente. Incluye: impacto en tiempo y costo, opciones alternativas y call to action claro para aprobación. Tono: firme pero colaborativo.</div>
+      </div>
+      <button class="prompt-copy" onclick="copyPrompt(event, this)">copiar</button>
+    </div>
+
+    <!-- CATEGORIA: IA & MARKETING -->
+    <div class="prompt-item" onclick="expandPrompt(this)">
+      <span class="prompt-num">11</span>
+      <div class="prompt-content">
+        <div class="prompt-cat">IA · Contenido</div>
+        <div class="prompt-title">Crea contenido para redes sociales en batch</div>
+        <div class="prompt-text">Eres un estratega de contenido digital experto en neuromarketing. Crea 5 posts para Instagram/LinkedIn sobre el tema [TEMA]. Para cada post incluye: hook de 0-3 segundos, cuerpo con valor técnico, CTA hacia [PRODUCTO/ACCIÓN]. Formato: faceless, sin mencionar nombres de personas. Tono: autoridad técnica accesible.</div>
+      </div>
+      <button class="prompt-copy" onclick="copyPrompt(event, this)">copiar</button>
+    </div>
+
+    <div class="prompt-item" onclick="expandPrompt(this)">
+      <span class="prompt-num">12</span>
+      <div class="prompt-content">
+        <div class="prompt-cat">IA · Automatización</div>
+        <div class="prompt-title">Diseña un flujo de automatización</div>
+        <div class="prompt-text">Actúa como experto en automatización de procesos con IA. Diseña un flujo de automatización para [PROCESO] usando herramientas como Zapier/Make/n8n. Incluye: diagrama de flujo en texto, herramientas necesarias, tiempo estimado de implementación y ROI aproximado en horas ahorradas por semana.</div>
+      </div>
+      <button class="prompt-copy" onclick="copyPrompt(event, this)">copiar</button>
+    </div>
+
+    <div class="prompt-item" onclick="expandPrompt(this)">
+      <span class="prompt-num">13</span>
+      <div class="prompt-content">
+        <div class="prompt-cat">IA · Documentación</div>
+        <div class="prompt-title">Genera documentación técnica automática</div>
+        <div class="prompt-text">Eres un Technical Writer senior. Genera documentación técnica completa para el siguiente código/API. Incluye: descripción de propósito, parámetros con tipos TypeScript, ejemplos de uso, casos de error y notas de mantenimiento. Formato: Markdown compatible con GitHub/Notion.</div>
+      </div>
+      <button class="prompt-copy" onclick="copyPrompt(event, this)">copiar</button>
+    </div>
+
+    <div class="prompt-item" onclick="expandPrompt(this)">
+      <span class="prompt-num">14</span>
+      <div class="prompt-content">
+        <div class="prompt-cat">IA · Ventas</div>
+        <div class="prompt-title">Crea una secuencia de email de bienvenida</div>
+        <div class="prompt-text">Actúa como copywriter especializado en email marketing y neuroventas. Crea una secuencia de 3 emails de bienvenida para alguien que descargó [LEAD MAGNET]. Email 1: entregar el recurso + primera impresión de valor. Email 2 (día 2): caso de uso real + pain point. Email 3 (día 4): oferta de producto de entrada con urgencia genuina. Tono: técnico pero humano.</div>
+      </div>
+      <button class="prompt-copy" onclick="copyPrompt(event, this)">copiar</button>
+    </div>
+
+    <div class="prompt-item" onclick="expandPrompt(this)">
+      <span class="prompt-num">15</span>
+      <div class="prompt-content">
+        <div class="prompt-cat">IA · Productividad</div>
+        <div class="prompt-title">Sistema de priorización de tareas con IA</div>
+        <div class="prompt-text">Eres un experto en productividad técnica y metodología GTD adaptada a Tech Leads. Analiza esta lista de tareas pendientes y genera: matriz de priorización Eisenhower, tiempo estimado por tarea, sugerencia de bloques de deep work para la semana y qué tareas pueden delegarse o automatizarse con IA. Responde en formato tabla Markdown.</div>
+      </div>
+      <button class="prompt-copy" onclick="copyPrompt(event, this)">copiar</button>
+    </div>
+
+  </div>
+
+  <!-- Main links -->
+  <div class="section-label">🔗 enlaces principales</div>
+
+  <a href="https://descomplica.digital" target="_blank" class="link-card">
+    <div class="card-icon">🌐</div>
+    <div class="card-text">
+      <strong>Descomplica Digital</strong>
+      <span>Mi sitio web oficial — recursos y productos</span>
+    </div>
+    <span class="card-badge cyan">web</span>
+  </a>
+
+  <a href="https://descomplica.digital/productos" target="_blank" class="link-card accent-or">
+    <div class="card-icon or">📦</div>
+    <div class="card-text">
+      <strong>Ver todos los productos</strong>
+      <span>Sistemas digitales desde $27 · Sin suscripciones</span>
+    </div>
+    <span class="card-badge">ver →</span>
+  </a>
+
+  <!-- Products -->
+  <div class="section-label">💳 productos destacados</div>
+
+  <a href="#" class="link-card">
+    <div class="card-icon">⏱️</div>
+    <div class="card-text">
+      <strong>Recupera 10 Horas a la Semana</strong>
+      <span>Sistema de automatización con IA · $27</span>
+    </div>
+    <span class="card-badge cyan">$27</span>
+  </a>
+
+  <a href="#" class="link-card accent-mg">
+    <div class="card-icon mg">🚀</div>
+    <div class="card-text">
+      <strong>MDD 2026</strong>
+      <span>Marketing Digital Descomplicado · $37</span>
+    </div>
+    <span class="card-badge mg">$37</span>
+  </a>
+
+  <!-- Social -->
+  <div class="section-label">📡 sígueme</div>
+
+  <a href="#" class="link-card">
+    <div class="card-icon">📸</div>
+    <div class="card-text">
+      <strong>Instagram</strong>
+      <span>@descomplicadigital · Contenido diario tech + IA</span>
+    </div>
+  </a>
+
+  <a href="#" class="link-card">
+    <div class="card-icon">👥</div>
+    <div class="card-text">
+      <strong>Facebook</strong>
+      <span>Descomplica Digital · Comunidad gratuita</span>
+    </div>
+  </a>
+
+  <div class="footer">
+    © 2026 Descomplica Digital · by Sorangel Contreras<br>
+    Simplifica tu negocio. Recupera tu tiempo.
+  </div>
+
+</div>
+
+<script>
+  function togglePrompts(btn) {
+    btn.classList.toggle('open');
+    document.getElementById('prompts-panel').classList.toggle('open');
+  }
+
+  function expandPrompt(item) {
+    const wasExpanded = item.classList.contains('expanded');
+    document.querySelectorAll('.prompt-item.expanded').forEach(i => i.classList.remove('expanded'));
+    if (!wasExpanded) item.classList.add('expanded');
+  }
+
+  function copyPrompt(e, btn) {
+    e.stopPropagation();
+    const text = btn.closest('.prompt-item').querySelector('.prompt-text').textContent.trim();
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = '✓ copiado';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'copiar'; btn.classList.remove('copied'); }, 2000);
+    });
+  }
+</script>
+</body>
+</html>
